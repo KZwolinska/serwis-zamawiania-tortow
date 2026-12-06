@@ -1,0 +1,26 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tort</title>
+</head>
+<body>
+<h1> Informacja o torcie</h1>
+
+<p><strong>ID:</strong> <span th:text="${tort.id}"></span></p>
+<p><strong>Tytuł:</strong> <span th:text="${tort.nazwa}"></span></p>
+
+<p>
+    <strong> Czas oczekiwania: </strong>
+    <span th:text="${#temporals.format(tort.oczekiwanie, 'dd')}"></span>
+</p>
+
+<p>
+    <strong> Cena: </strong>
+    <span th:text="${#numbers.formatDecimal(tort.price, 1, 2)} + ' zł' "></span>
+</p>
+
+<p>
+    <strong> Bestseller: </strong>
+    <span th:text="${tort.bestseller ? 'Tak' : 'Nie'}"></span>
+</p>
+</body>
+</html>
