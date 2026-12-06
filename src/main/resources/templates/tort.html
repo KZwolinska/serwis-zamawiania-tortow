@@ -10,12 +10,12 @@
 
 <p>
     <strong> Czas oczekiwania: </strong>
-    <span th:text="${#temporals.format(tort.oczekiwanie, 'dd')}"></span>
+    <span th:text="${#temporals.format(tort.oczekiwanie, 'yyyy,mm,dd')}"></span>
 </p>
 
 <p>
     <strong> Cena: </strong>
-    <span th:text="${#numbers.formatDecimal(tort.price, 1, 2)} + ' zł' "></span>
+    <span th:text="${#numbers.formatDecimal(tort.cena, 1, 2)} + ' zł' "></span>
 </p>
 
 <p>

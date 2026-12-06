@@ -19,7 +19,6 @@ public class Tort {
     }
 
 
-
     public Long getId() {
         return id;
     }
