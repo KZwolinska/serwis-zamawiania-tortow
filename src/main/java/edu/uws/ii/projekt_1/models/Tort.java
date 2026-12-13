@@ -1,21 +1,32 @@
 package edu.uws.ii.projekt_1.models;
 
+import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.format.annotation.NumberFormat;
+
 import java.time.LocalDate;
 
 public class Tort {
 
     private Long id;
+
     private String nazwa;
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate oczekiwanie;
+
+    @NumberFormat(pattern = "#0.00")
     private Float cena;
-    private Boolean bestseller;
+
+    private Boolean bestseller = false;
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate data = LocalDate.now();
 
-    // Konstruktor bezargumentowy
+
     public Tort() {
     }
 
-    // Konstruktor z argumentami
+
     public Tort(Long id, String nazwa,
                 LocalDate oczekiwanie,
                 Float cena, Boolean bestseller) {
@@ -27,6 +38,7 @@ public class Tort {
         this.bestseller = bestseller;
     }
 
+
     public Long getId() {
         return id;
     }
@@ -34,6 +46,7 @@ public class Tort {
     public void setId(Long id) {
         this.id = id;
     }
+
 
     public String getNazwa() {
         return nazwa;
@@ -43,6 +56,7 @@ public class Tort {
         this.nazwa = nazwa;
     }
 
+
     public LocalDate getOczekiwanie() {
         return oczekiwanie;
     }
@@ -50,6 +64,7 @@ public class Tort {
     public void setOczekiwanie(LocalDate oczekiwanie) {
         this.oczekiwanie = oczekiwanie;
     }
+
 
     public Float getCena() {
         return cena;
@@ -59,6 +74,7 @@ public class Tort {
         this.cena = cena;
     }
 
+
     public Boolean getBestseller() {
         return bestseller;
     }
@@ -66,6 +82,7 @@ public class Tort {
     public void setBestseller(Boolean bestseller) {
         this.bestseller = bestseller;
     }
+
 
     public LocalDate getData() {
         return data;
