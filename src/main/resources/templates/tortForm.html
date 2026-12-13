@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formularz tortu</title>
+</head>
+
+<body>
+
+<h1 th:text="${tort.id == null
+        ? 'Dodawanie tortu'
+        : 'Edycja tortu'}">
+</h1>
+
+<p>Tutaj będzie formularz</p>
+
+<p th:if="${tort.id != null}"
+   th:text="${'Edytujesz tort: ' + tort.nazwa}">
+</p>
+
+<a th:href="@{/torty}">
+    Wróć do listy tortów
+</a>
+
+</body>
+</html>
