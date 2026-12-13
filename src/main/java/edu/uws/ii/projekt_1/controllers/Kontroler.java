@@ -1,10 +1,14 @@
 package edu.uws.ii.projekt_1.controllers;
 
 import edu.uws.ii.projekt_1.models.Tort;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
 
@@ -52,6 +56,7 @@ public class Kontroler {
         listaTortow.add(tort);
     }
 
+
     @GetMapping("/tort")
     public String wyswietlTort(Model model) {
 
@@ -68,6 +73,7 @@ public class Kontroler {
         return "tort";
     }
 
+
     @GetMapping("/torty")
     public String wyswietlListeTortow(Model model) {
 
@@ -75,6 +81,7 @@ public class Kontroler {
 
         return "listaTortow";
     }
+
 
     @GetMapping("/tortForm")
     public String showForm(
@@ -99,6 +106,7 @@ public class Kontroler {
             }
 
             if (tort == null) {
+
                 throw new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Nie znaleziono tortu"
@@ -109,5 +117,79 @@ public class Kontroler {
         model.addAttribute("tort", tort);
 
         return "tortForm";
+    }
+
+
+    @PostMapping("/tortForm")
+    public String processForm(
+            @ModelAttribute("tort") Tort tort,
+            BindingResult result) {
+
+        // Sprawdzenie błędów formularza
+
+        if (result.hasErrors()) {
+
+            return "tortForm";
+        }
+
+
+        // Dodawanie nowego tortu
+
+        if (tort.getId() == null) {
+
+            Long noweId = 1L;
+
+            for (Tort element : listaTortow) {
+
+                if (element.getId() >= noweId) {
+
+                    noweId = element.getId() + 1;
+                }
+            }
+
+            tort.setId(noweId);
+            tort.setData(LocalDate.now());
+
+            listaTortow.add(tort);
+
+
+            // Edycja istniejącego tortu
+
+        } else {
+
+            boolean znaleziono = false;
+
+            for (Tort element : listaTortow) {
+
+                if (element.getId().equals(tort.getId())) {
+
+                    element.setNazwa(tort.getNazwa());
+
+                    element.setOczekiwanie(
+                            tort.getOczekiwanie()
+                    );
+
+                    element.setCena(tort.getCena());
+
+                    element.setBestseller(
+                            tort.getBestseller()
+                    );
+
+                    znaleziono = true;
+
+                    break;
+                }
+            }
+
+            if (!znaleziono) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Nie znaleziono tortu"
+                );
+            }
+        }
+
+        return "redirect:/torty";
     }
 }

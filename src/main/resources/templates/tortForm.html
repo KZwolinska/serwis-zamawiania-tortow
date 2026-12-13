@@ -5,6 +5,19 @@
 <head>
     <meta charset="UTF-8">
     <title>Formularz tortu</title>
+
+    <style>
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .error-input {
+            border: 2px solid red;
+        }
+
+    </style>
 </head>
 
 <body>
@@ -20,20 +33,32 @@
 
     <input type="hidden" th:field="*{id}">
 
-    <input type="hidden" th:field="*{data}">
+    <p class="error"
+       th:if="${#fields.hasErrors('id')}"
+       th:errors="*{id}">
+    </p>
 
     <table>
 
         <tr>
             <td>
-                <label for="nazwa">Nazwa tortu:</label>
+                <label for="nazwa">
+                    Nazwa tortu:
+                </label>
             </td>
 
             <td>
                 <input type="text"
-                       th:field="*{nazwa}">
+                       th:field="*{nazwa}"
+                       th:errorclass="error-input">
+
+                <p class="error"
+                   th:if="${#fields.hasErrors('nazwa')}"
+                   th:errors="*{nazwa}">
+                </p>
             </td>
         </tr>
+
 
         <tr>
             <td>
@@ -44,25 +69,42 @@
 
             <td>
                 <input type="date"
-                       th:field="*{oczekiwanie}">
+                       th:field="*{oczekiwanie}"
+                       th:errorclass="error-input">
+
+                <p class="error"
+                   th:if="${#fields.hasErrors('oczekiwanie')}"
+                   th:errors="*{oczekiwanie}">
+                </p>
             </td>
         </tr>
 
+
         <tr>
             <td>
-                <label for="cena">Cena:</label>
+                <label for="cena">
+                    Cena:
+                </label>
             </td>
 
             <td>
                 <input type="text"
-                       th:field="*{cena}">
+                       th:field="*{cena}"
+                       th:errorclass="error-input">
+
                 zł
+
+                <p class="error"
+                   th:if="${#fields.hasErrors('cena')}"
+                   th:errors="*{cena}">
+                </p>
             </td>
         </tr>
 
+
         <tr>
             <td>
-                <label for="bestseller">
+                <label>
                     Bestseller:
                 </label>
             </td>
@@ -70,6 +112,11 @@
             <td>
                 <input type="checkbox"
                        th:field="*{bestseller}">
+
+                <p class="error"
+                   th:if="${#fields.hasErrors('bestseller')}"
+                   th:errors="*{bestseller}">
+                </p>
             </td>
         </tr>
 
