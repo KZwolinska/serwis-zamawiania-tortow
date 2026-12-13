@@ -3,21 +3,38 @@ package edu.uws.ii.projekt_1.models;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.format.annotation.NumberFormat;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.FutureOrPresent;
+
 import java.time.LocalDate;
 
 public class Tort {
 
     private Long id;
 
+
+    @NotBlank
+    @Size(min = 3, max = 50)
     private String nazwa;
 
+
+    @NotNull
+    @FutureOrPresent
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate oczekiwanie;
 
+
+    @NotNull
+    @Positive
     @NumberFormat(pattern = "#0.00")
     private Float cena;
 
+
     private Boolean bestseller = false;
+
 
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate data = LocalDate.now();

@@ -1,7 +1,7 @@
 package edu.uws.ii.projekt_1.controllers;
 
 import edu.uws.ii.projekt_1.models.Tort;
-
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -122,7 +122,7 @@ public class Kontroler {
 
     @PostMapping("/tortForm")
     public String processForm(
-            @ModelAttribute("tort") Tort tort,
+            @Valid @ModelAttribute("tort") Tort tort,
             BindingResult result) {
 
         // Sprawdzenie błędów formularza

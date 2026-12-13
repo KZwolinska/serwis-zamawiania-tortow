@@ -3,8 +3,11 @@
       xmlns:th="http://www.thymeleaf.org">
 
 <head>
+
     <meta charset="UTF-8">
-    <title>Formularz tortu</title>
+
+    <title th:text="#{label.tort.form.title}">
+    </title>
 
     <style>
 
@@ -18,18 +21,21 @@
         }
 
     </style>
+
 </head>
 
 <body>
 
-<h1 th:text="${tort.id == null
-        ? 'Dodawanie tortu'
-        : 'Edycja tortu'}">
+<h1 th:text="${tort.id == null}
+        ? #{label.tort.form.new}
+        : #{label.tort.form.edit}">
 </h1>
+
 
 <form th:method="POST"
       th:action="@{/tortForm}"
       th:object="${tort}">
+
 
     <input type="hidden" th:field="*{id}">
 
@@ -38,16 +44,21 @@
        th:errors="*{id}">
     </p>
 
+
     <table>
 
         <tr>
+
             <td>
-                <label for="nazwa">
-                    Nazwa tortu:
+
+                <label for="nazwa"
+                       th:text="#{label.tort.nazwa}">
                 </label>
+
             </td>
 
             <td>
+
                 <input type="text"
                        th:field="*{nazwa}"
                        th:errorclass="error-input">
@@ -56,18 +67,24 @@
                    th:if="${#fields.hasErrors('nazwa')}"
                    th:errors="*{nazwa}">
                 </p>
+
             </td>
+
         </tr>
 
 
         <tr>
+
             <td>
-                <label for="oczekiwanie">
-                    Data realizacji:
+
+                <label for="oczekiwanie"
+                       th:text="#{label.tort.oczekiwanie}">
                 </label>
+
             </td>
 
             <td>
+
                 <input type="date"
                        th:field="*{oczekiwanie}"
                        th:errorclass="error-input">
@@ -76,40 +93,53 @@
                    th:if="${#fields.hasErrors('oczekiwanie')}"
                    th:errors="*{oczekiwanie}">
                 </p>
+
             </td>
+
         </tr>
 
 
         <tr>
+
             <td>
-                <label for="cena">
-                    Cena:
+
+                <label for="cena"
+                       th:text="#{label.tort.cena}">
                 </label>
+
             </td>
 
             <td>
+
                 <input type="text"
                        th:field="*{cena}"
                        th:errorclass="error-input">
 
-                zł
+                <span th:text="#{label.currency}">
+                    </span>
 
                 <p class="error"
                    th:if="${#fields.hasErrors('cena')}"
                    th:errors="*{cena}">
                 </p>
+
             </td>
+
         </tr>
 
 
         <tr>
+
             <td>
-                <label>
-                    Bestseller:
+
+                <label th:for="${#ids.next('bestseller')}"
+                       th:text="#{label.tort.bestseller}">
                 </label>
+
             </td>
 
             <td>
+
                 <input type="checkbox"
                        th:field="*{bestseller}">
 
@@ -117,20 +147,26 @@
                    th:if="${#fields.hasErrors('bestseller')}"
                    th:errors="*{bestseller}">
                 </p>
+
             </td>
+
         </tr>
 
     </table>
 
+
     <br>
 
-    <button type="submit">
-        Zapisz
+
+    <button type="submit"
+            th:text="#{label.button.save}">
     </button>
 
-    <a th:href="@{/torty}">
-        Anuluj
+
+    <a th:href="@{/torty}"
+       th:text="#{label.button.cancel}">
     </a>
+
 
 </form>
 
