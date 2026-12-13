@@ -13,6 +13,8 @@
 
 <h2>Lista dostępnych tortów</h2>
 
+<a th:href="@{/tortForm}">Nowy</a>
+
 <p th:if="${#lists.isEmpty(torty)}">
     Brak danych
 </p>
@@ -28,6 +30,7 @@
         <th>Cena</th>
         <th>Bestseller</th>
         <th>Data dodania</th>
+        <th>Akcje</th>
     </tr>
     </thead>
 
@@ -47,6 +50,12 @@
         </td>
 
         <td th:text="${tort.data}"></td>
+
+        <td>
+            <a th:href="@{/tortForm(id=${tort.id})}">
+                Edytuj
+            </a>
+        </td>
 
     </tr>
 
