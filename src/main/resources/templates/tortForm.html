@@ -14,15 +14,78 @@
         : 'Edycja tortu'}">
 </h1>
 
-<p>Tutaj będzie formularz</p>
+<form th:method="POST"
+      th:action="@{/tortForm}"
+      th:object="${tort}">
 
-<p th:if="${tort.id != null}"
-   th:text="${'Edytujesz tort: ' + tort.nazwa}">
-</p>
+    <input type="hidden" th:field="*{id}">
 
-<a th:href="@{/torty}">
-    Wróć do listy tortów
-</a>
+    <input type="hidden" th:field="*{data}">
+
+    <table>
+
+        <tr>
+            <td>
+                <label for="nazwa">Nazwa tortu:</label>
+            </td>
+
+            <td>
+                <input type="text"
+                       th:field="*{nazwa}">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <label for="oczekiwanie">
+                    Data realizacji:
+                </label>
+            </td>
+
+            <td>
+                <input type="date"
+                       th:field="*{oczekiwanie}">
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <label for="cena">Cena:</label>
+            </td>
+
+            <td>
+                <input type="text"
+                       th:field="*{cena}">
+                zł
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <label for="bestseller">
+                    Bestseller:
+                </label>
+            </td>
+
+            <td>
+                <input type="checkbox"
+                       th:field="*{bestseller}">
+            </td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <button type="submit">
+        Zapisz
+    </button>
+
+    <a th:href="@{/torty}">
+        Anuluj
+    </a>
+
+</form>
 
 </body>
 </html>
