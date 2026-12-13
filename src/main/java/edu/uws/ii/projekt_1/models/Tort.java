@@ -3,21 +3,29 @@ package edu.uws.ii.projekt_1.models;
 import java.time.LocalDate;
 
 public class Tort {
+
     private Long id;
     private String nazwa;
     private LocalDate oczekiwanie;
     private Float cena;
     private Boolean bestseller;
+    private LocalDate data = LocalDate.now();
 
+    // Konstruktor bezargumentowy
+    public Tort() {
+    }
 
-    public Tort(Long id, String nazwa, LocalDate oczekiwanie, Float cena, Boolean bestseller) {
+    // Konstruktor z argumentami
+    public Tort(Long id, String nazwa,
+                LocalDate oczekiwanie,
+                Float cena, Boolean bestseller) {
+
         this.id = id;
         this.nazwa = nazwa;
         this.oczekiwanie = oczekiwanie;
         this.cena = cena;
         this.bestseller = bestseller;
     }
-
 
     public Long getId() {
         return id;
@@ -66,7 +74,4 @@ public class Tort {
     public void setData(LocalDate data) {
         this.data = data;
     }
-
-    LocalDate data = LocalDate.now();
-
 }

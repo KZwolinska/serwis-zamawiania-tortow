@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lista tortów</title>
+</head>
+
+<body>
+
+<h1>Serwis zamawiania tortów</h1>
+
+<h2>Lista dostępnych tortów</h2>
+
+<p th:if="${#lists.isEmpty(torty)}">
+    Brak danych
+</p>
+
+<table border="1"
+       th:unless="${#lists.isEmpty(torty)}">
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nazwa</th>
+        <th>Data realizacji</th>
+        <th>Cena</th>
+        <th>Bestseller</th>
+        <th>Data dodania</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="tort : ${torty}">
+
+        <td th:text="${tort.id}"></td>
+
+        <td th:text="${tort.nazwa}"></td>
+
+        <td th:text="${tort.oczekiwanie}"></td>
+
+        <td th:text="${tort.cena + ' zł'}"></td>
+
+        <td th:text="${tort.bestseller ? 'Tak' : 'Nie'}">
+        </td>
+
+        <td th:text="${tort.data}"></td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>
